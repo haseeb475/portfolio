@@ -6,7 +6,7 @@
  *
  *  Sources: Haseeb_AI_Munich.pdf + Haseeb_Ramzan_FlowCV_Resume_2026-11-19.pdf.
  *  Anything NOT on either CV is marked `TODO:`. Search for "TODO" before
- *  publishing. Placeholder links render with a dashed amber underline.
+ *  publishing. Links left as `href: null` are hidden on the site.
  *
  *  Writing style: plain, first person, short sentences. No em dashes.
  *
@@ -92,8 +92,9 @@ export const profile = {
   coordinates: "48.57°N 13.43°E",
   timeZone: "Europe/Berlin",
 
-  /** TODO: set NEXT_PUBLIC_SITE_URL in your hosting provider once you have a domain. */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** Set NEXT_PUBLIC_SITE_URL in your hosting provider once you have a custom domain.
+   *  On Vercel it falls back to the project's production URL (see next.config.ts). */
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 
   email: "hramzan0475@gmail.com",
   phone: { display: "+49 152 11327733", tel: "+4915211327733" },

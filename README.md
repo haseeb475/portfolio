@@ -16,7 +16,7 @@ npm run build      # static site in ./out
 
 All copy lives in **`src/content/profile.ts`**. Components never hard-code text.
 
-- Search the file for `TODO` to find missing information. Placeholder links and screenshot slots render on the site with a dashed amber underline, so they're hard to miss.
+- Search the file for `TODO` to find missing information. Links left as `href: null` are hidden on the site until you fill them in.
 - Search for `// verify` to find prose that interprets a CV bullet. Read it and adjust.
 - **Résumé:** add `public/resume.pdf`. The buttons turn on automatically at build time. Consider removing your phone number first.
 - **Contact form:** works out of the box by opening the visitor's email app with the message filled in. To receive messages straight in your inbox instead, create a free form at formspree.io and set `NEXT_PUBLIC_CONTACT_ENDPOINT` to its URL (e.g. `https://formspree.io/f/abcd1234`) in your host, then redeploy.

@@ -61,19 +61,11 @@ export function Hero() {
               See my work
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </MagneticButton>
-            {hasResume ? (
+            {hasResume && (
               <MagneticButton href={profile.links.resume} variant="ghost" external>
                 <FileText className="size-4" />
                 Résumé
               </MagneticButton>
-            ) : (
-              <span
-                className="todo inline-flex min-h-12 items-center gap-2 rounded-full border border-dashed border-rule px-6 text-[0.9375rem]"
-                title="Add public/resume.pdf to enable this button"
-              >
-                <FileText className="size-4" />
-                Résumé (add public/resume.pdf)
-              </span>
             )}
             <a
               href="#contact"

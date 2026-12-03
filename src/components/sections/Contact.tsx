@@ -91,8 +91,8 @@ export function Contact() {
               </a>
             </li>
           ))}
-          <li className="sm:pl-6">
-            {hasResume ? (
+          {hasResume && (
+            <li className="sm:pl-6">
               <a href={profile.links.resume} target="_blank" rel="noreferrer" className={linkClass}>
                 <FileText className="size-5 shrink-0" />
                 <span className="flex-1">
@@ -101,13 +101,8 @@ export function Contact() {
                 </span>
                 <ArrowUpRight className="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
               </a>
-            ) : (
-              <span className="flex min-h-20 items-center gap-4 py-6" title="Add public/resume.pdf">
-                <FileText className="size-5 shrink-0 text-panel-muted" />
-                <span className="todo text-sm">Résumé (add public/resume.pdf)</span>
-              </span>
-            )}
-          </li>
+            </li>
+          )}
         </ul>
 
         <footer className="mt-24 flex flex-col gap-4 border-t border-panel-rule pt-6 font-mono text-[0.6875rem] text-panel-muted md:flex-row md:items-center md:justify-between">

@@ -60,27 +60,25 @@ export function CaseStudy({ project: p, index, total }: Props) {
           ))}
         </div>
 
-        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1">
-          {p.links.map((l) =>
-            l.href ? (
-              <li key={l.label}>
-                <a
-                  href={l.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline decoration-rule underline-offset-[6px] transition-colors hover:decoration-ink"
-                >
-                  {l.label}
-                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-              </li>
-            ) : (
-              <li key={l.label} className="todo inline-flex min-h-11 items-center text-sm" title="Add this link in src/content/profile.ts">
-                {l.label} (TODO)
-              </li>
-            ),
-          )}
-        </ul>
+        {p.links.some((l) => l.href) && (
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1">
+            {p.links.map((l) =>
+              l.href ? (
+                <li key={l.label}>
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline decoration-rule underline-offset-[6px] transition-colors hover:decoration-ink"
+                  >
+                    {l.label}
+                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                </li>
+              ) : null,
+            )}
+          </ul>
+        )}
       </aside>
 
       {/* Story */}
