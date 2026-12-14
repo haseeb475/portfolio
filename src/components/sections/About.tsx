@@ -29,6 +29,12 @@ export function About() {
               <p className="text-[1.0625rem] leading-[1.75] text-ink-2">{p}</p>
             </Reveal>
           ))}
+          <Reveal delay={about.paragraphs.length * 0.06}>
+            <div lang="de" className="mt-4 border-l-2 border-rule pl-5">
+              <p className="label-mono mb-2 text-muted">{about.german.label}</p>
+              <p className="text-[0.9375rem] leading-[1.7] text-ink-2">{about.german.text}</p>
+            </div>
+          </Reveal>
         </div>
       </div>
 

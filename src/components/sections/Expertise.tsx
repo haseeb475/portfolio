@@ -50,7 +50,7 @@ export function Expertise() {
         index="04"
         label="Skills"
         title="What I *work with.*"
-        intro="Every skill here links back to a job or project where I used it. The dashed ones I know, but haven't shown on this page."
+        intro="Each skill links back to the job or project where I used it. The dashed ones I know, but there's no project for them on this page yet."
       />
 
       <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">

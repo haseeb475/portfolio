@@ -13,8 +13,8 @@ export function Projects() {
         id="projects-h"
         index="03"
         label="Projects"
-        title="Things I've built *on my own.*"
-        intro="Open source, personal and hackathon work, plus my bachelor thesis. None of this was done for an employer."
+        title="Things I've built *outside work.*"
+        intro="Side projects, open source, a hackathon entry and my bachelor thesis. None of it was for an employer."
       />
 
       {/* Table of contents */}

@@ -9,15 +9,16 @@ import { cn } from "@/lib/cn";
 /**
  * Contact form.
  *
- * - If NEXT_PUBLIC_CONTACT_ENDPOINT is set (e.g. a Formspree form URL like
- *   https://formspree.io/f/xxxxxxx), the message is posted there and lands in your inbox.
- * - Otherwise it opens the visitor's email app with everything filled in, addressed to you.
+ * - By default, messages go through FormSubmit (https://formsubmit.co) to the `to` address.
+ *   FormSubmit sends a one-time activation email to that address before it forwards anything.
+ * - Set NEXT_PUBLIC_CONTACT_ENDPOINT (e.g. a Formspree URL) to use another service instead.
+ * - If sending fails, the visitor is shown your email address.
  */
-const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
+const CUSTOM_ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
 
 type Fields = { name: string; email: string; phone: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
-type Status = "idle" | "sending" | "sent" | "opened" | "error";
+type Status = "idle" | "sending" | "sent" | "error";
 
 const EMPTY: Fields = { name: "", email: "", phone: "", message: "" };
 
@@ -56,23 +57,26 @@ export function ContactForm({ to }: { to: string }) {
     }
 
     const { name, email, phone, message } = fields;
-
-    if (!ENDPOINT) {
-      const subject = `Hello from ${name.trim()}`;
-      const body = `Hi Haseeb,\n\n${message.trim()}\n\n${name.trim()}\n${email.trim()}${phone.trim() ? `\n${phone.trim()}` : ""}`;
-      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      setStatus("opened");
-      return;
-    }
+    const endpoint = CUSTOM_ENDPOINT || `https://formsubmit.co/ajax/${to}`;
 
     setStatus("sending");
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name, email, phone, message, _subject: `Portfolio message from ${name}` }),
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          message,
+          _subject: `Portfolio message from ${name.trim()}`,
+          _template: "table",
+          _captcha: "false",
+        }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      // FormSubmit answers 200 with { success: "false" } on some failures, so check the body too.
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean | string };
+      if (!res.ok || data.success === false || data.success === "false") throw new Error(String(res.status));
       setStatus("sent");
       setFields(EMPTY);
     } catch {
@@ -196,7 +200,6 @@ export function ContactForm({ to }: { to: string }) {
                 )}
               </button>
               <p className="text-sm text-panel-muted" role="status" aria-live="polite">
-                {status === "opened" && "Your email app should open with everything filled in. Just hit send."}
                 {status === "error" && (
                   <>
                     Something went wrong. You can email me directly at{" "}

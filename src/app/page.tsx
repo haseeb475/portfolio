@@ -15,7 +15,6 @@ const personJsonLd = {
   name: profile.name,
   jobTitle: profile.title,
   email: `mailto:${profile.email}`,
-  telephone: profile.phone.tel,
   url: profile.siteUrl,
   address: { "@type": "PostalAddress", addressLocality: "Passau", addressCountry: "DE" },
   alumniOf: ["FAST National University of Computer and Emerging Sciences"],

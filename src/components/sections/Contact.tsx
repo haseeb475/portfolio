@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileText, Phone } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import { contact, hero, profile } from "@/content/profile";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { CopyEmail } from "@/components/ui/CopyEmail";
@@ -45,16 +45,6 @@ export function Contact() {
             <Reveal delay={0.3} className="mt-10">
               <p className="label-mono mb-3 text-panel-muted">Or email me directly</p>
               <CopyEmail email={profile.email} />
-            </Reveal>
-            <Reveal delay={0.32} className="mt-8">
-              <p className="label-mono mb-2 text-panel-muted">Or give me a call</p>
-              <a
-                href={`tel:${profile.phone.tel}`}
-                className="group inline-flex min-h-11 items-center gap-3 font-display text-[clamp(1.25rem,2.4vw,1.75rem)] leading-none transition-colors hover:text-signal"
-              >
-                <Phone className="size-5 text-panel-muted transition-colors group-hover:text-signal" aria-hidden />
-                {profile.phone.display}
-              </a>
             </Reveal>
             <Reveal delay={0.35}>
               <p className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-panel-muted">
