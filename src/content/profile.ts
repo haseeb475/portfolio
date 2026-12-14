@@ -328,7 +328,7 @@ export const projects: CaseStudy[] = [
     summary:
       "A command line harness for AI agents that I co-developed. It keeps agents on a short leash with iteration caps, a token budget and sandboxed tools, and it records every run so you can see exactly where things went wrong.",
     stack: ["Python 3.12", "MCP", "Qdrant", "OpenTelemetry", "Prometheus", "Grafana", "Jaeger", "Docker / Podman", "pytest"],
-    links: [{ label: "Source", href: null }], // TODO: GitHub repo URL
+    links: [{ label: "Source", href: "https://github.com/haseeb475/agent-harness" }],
     metrics: [
       { value: 700, suffix: "+", label: "Tests running in CI" },
       { value: 100, suffix: "+", label: "Architecture decision records" },
