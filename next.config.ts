@@ -6,10 +6,8 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   env: {
     NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()),
-    // Explicit NEXT_PUBLIC_SITE_URL wins; on Vercel, fall back to the production domain.
-    NEXT_PUBLIC_SITE_URL:
-      process.env.NEXT_PUBLIC_SITE_URL ||
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ""),
+    // Optional override; otherwise profile.siteUrl is used.
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || "",
   },
   // Cache Components is off on purpose: it forbids the `dynamic = "force-static"` config
   // that static export requires for sitemap/robots, and a one-page static site gains nothing from it.

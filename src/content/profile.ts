@@ -92,9 +92,9 @@ export const profile = {
   coordinates: "48.57°N 13.43°E",
   timeZone: "Europe/Berlin",
 
-  /** Set NEXT_PUBLIC_SITE_URL in your hosting provider once you have a custom domain.
-   *  On Vercel it falls back to the project's production URL (see next.config.ts). */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  /** The site's public address. Used for the sitemap, robots.txt and link previews.
+   *  Change it here if you move to a custom domain (or set NEXT_PUBLIC_SITE_URL). */
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://haseebramzan.vercel.app",
 
   email: "hramzan0475@gmail.com",
   links: {
